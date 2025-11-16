@@ -6,12 +6,27 @@ import axios from "axios";
 */
 const BASE_URL = 'http://localhost:3001';
 
+
 export const axiosInstace = axios.create({
-    baseURL: BASE_URL,
-    headers:{
-        'Content-Type': 'application/json'
-    }
-})
+        baseURL: BASE_URL,
+        headers: {
+                'Content-Type': 'application/json'
+        }
+});
+
+// Interceptor para injetar Authorization
+import * as SecureStore from 'expo-secure-store';
+axiosInstace.interceptors.request.use(
+    async (config) => {
+        const token = await SecureStore.getItemAsync('token');
+        if (token) {
+            config.headers = config.headers || {};
+            config.headers['Authorization'] = `Bearer ${token}`;
+        }
+        return config;
+    },
+    (error) => Promise.reject(error)
+);
 
 axiosInstace.interceptors.response.use(async (response) => {
 

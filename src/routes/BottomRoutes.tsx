@@ -3,9 +3,11 @@ import { MaterialIcons } from "@expo/vector-icons"
 
 import { StackRoutes } from "./StackRoutes"
 import Profile from "@/pages/Profile";
+import Expenses from "@/pages/Expenses";
 
 type BottomRouteList = {
     home: undefined;
+    expenses: undefined;
     profile: undefined;
 }
 
@@ -21,7 +23,7 @@ export function BottomRoutes() {
                 headerShown: false,
                 tabBarActiveTintColor: "#ff0050",
                 tabBarInactiveTintColor: "#444444",
-                tabBarLabelPosition: "beside-icon",
+                tabBarLabelPosition: "below-icon",
                 tabBarStyle: {
                     backgroundColor: "#1f222a",
                     borderTopColor: "#222222",
@@ -36,6 +38,16 @@ export function BottomRoutes() {
                     tabBarIcon: ({color, size}) => <MaterialIcons name="home" size={size} color={color} />
                 }}
             />
+
+            <BottomTab.Screen 
+                name="expenses" 
+                component={Expenses} 
+                options={{
+                    tabBarLabel: 'Despesas',
+                    tabBarIcon: ({color, size}) => <MaterialIcons name="attach-money" size={size} color={color} />
+                }}
+            />
+
             <BottomTab.Screen 
                 name="profile" 
                 component={Profile} 

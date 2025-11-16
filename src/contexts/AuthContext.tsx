@@ -2,7 +2,8 @@
 import { createContext, useContext, useEffect, useState, useCallback } from "react";
 import { login as loginApi, refreshToken as refreshTokenApi, getUser as getUserApi } from "@/api/auth.api";
 import { saveSecureItem, getSecureItem, deleteSecureItem } from "@/utils/secureStore";
-
+import * as Location from "expo-location";
+import { Alert } from "react-native";
 
 interface AuthContextType {
     handleLogin: (data: { email: string; password: string }) => Promise<void>;
@@ -80,6 +81,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             setLoading(true);
             try {
                 let token = await getToken();
+                console.log(token);
+                
                 if (!token) throw new Error('No token');
                 try {
                     const userData = await getUserApi(token);
@@ -107,6 +110,15 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         };
         checkAuth();
     }, [tryRefreshToken]);
+
+    useEffect(() => {
+        (async () => {
+            const { status } = await Location.requestForegroundPermissionsAsync();
+            if (status !== 'granted') {
+                Alert.alert('Permissão necessária', 'Permita o acesso à localização para registrar despesas.');
+            }
+        })();
+    }, []);
 
     return (
         <AuthContext.Provider value={{ handleLogin, isLoggedIn, user, logout, loading }}>
