@@ -7,9 +7,7 @@ export async function login(email: string, password: string) {
 }
 
 export async function refreshToken(refresh_token: string) {
-	const response = await axiosInstace.post(`/auth/refresh`, { refresh_token });
-    console.log("REFRESH", response.data);
-    
+	const response = await axiosInstace.post(`/auth/refresh`, { refresh_token });    
 	return response.data;
 }
 

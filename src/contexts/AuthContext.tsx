@@ -80,14 +80,10 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         const checkAuth = async () => {
             setLoading(true);
             try {
-                let token = await getToken();
-                console.log(token);
-                
+                let token = await getToken();                
                 if (!token) throw new Error('No token');
                 try {
-                    const userData = await getUserApi(token);
-                    console.log("USER ", userData);
-                    
+                    const userData = await getUserApi(token);                    
                     setUser(userData.data);
                     setIsLoggedIn(true);
                 } catch (err: any) {
