@@ -103,8 +103,6 @@ export default function ExpenseUploadScreen() {
             contentContainerStyle={{ padding: 20, paddingTop: 70 }}
             keyboardShouldPersistTaps="handled"
         >
-            <Text style={styles.title}>Upload de Despesa</Text>
-
             <TouchableOpacity style={styles.photoBox} onPress={pickImage}>
                 {image ? (
                     <Image source={{ uri: image.uri }} style={styles.photo} />
@@ -248,7 +246,7 @@ const styles = StyleSheet.create({
         marginBottom: 14,
     },
     iosPickerContainer: {
-        backgroundColor: darkTheme.colors.foreground,
+        backgroundColor: darkTheme.colors.text.default,
         borderRadius: 12,
         padding: 10,
         marginBottom: 14,
